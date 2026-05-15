@@ -22,6 +22,22 @@ defmodule MoneyInputPlayground.Router do
   # `money` library's logo PNG — modern browsers accept PNG
   # content at that path and render it as the tab icon.
   get "/favicon.ico" do
+    serve_logo(conn)
+  end
+
+  # iOS Safari fetches /apple-touch-icon.png (and the
+  # -precomposed variant on older iOS) unprompted when a user
+  # adds the page to their home screen. The source logo is 1200×1200;
+  # iOS downscales to whatever it needs (typically 180×180).
+  get "/apple-touch-icon.png" do
+    serve_logo(conn)
+  end
+
+  get "/apple-touch-icon-precomposed.png" do
+    serve_logo(conn)
+  end
+
+  defp serve_logo(conn) do
     conn
     |> put_resp_content_type("image/png")
     |> put_resp_header("cache-control", "public, max-age=31536000, immutable")

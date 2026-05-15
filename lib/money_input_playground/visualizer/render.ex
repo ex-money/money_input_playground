@@ -53,6 +53,14 @@ if Code.ensure_loaded?(Gettext.Backend) do
         "<link rel=\"icon\" type=\"image/png\" href=\"",
         escape(base),
         "/assets/logo.png\">",
+        # iOS Safari uses these for home-screen shortcuts. We don't
+        # rely on the unprompted /apple-touch-icon.png fetch alone
+        # because that only works when the visualizer is mounted at
+        # the host root; mounted under a subpath, the explicit href
+        # is what tells iOS where to look.
+        "<link rel=\"apple-touch-icon\" href=\"",
+        escape(base),
+        "/assets/logo.png\">",
         # Apply the saved theme synchronously before paint to avoid
         # a flash of the wrong palette. The script reads from
         # localStorage (set by the toggle below) and sets a
