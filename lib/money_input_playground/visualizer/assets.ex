@@ -567,13 +567,15 @@ defmodule MoneyInputPlayground.Visualizer.Assets do
 
   @external_resource Path.join(:code.priv_dir(:ex_money_input), "static/money_input.css")
   @external_resource Path.join(:code.priv_dir(:ex_money_input), "static/money_input.js")
-  @external_resource Path.join(:code.priv_dir(:ex_money_input), "static/money.png")
+  @external_resource Application.app_dir(:money_input_playground, "priv/static/money.png")
 
   @money_input_css File.read!(
                      Path.join(:code.priv_dir(:ex_money_input), "static/money_input.css")
                    )
   @money_input_js File.read!(Path.join(:code.priv_dir(:ex_money_input), "static/money_input.js"))
-  @money_logo_png File.read!(Path.join(:code.priv_dir(:ex_money_input), "static/money.png"))
+  @money_logo_png File.read!(
+                    Application.app_dir(:money_input_playground, "priv/static/money.png")
+                  )
 
   # Every asset is served `immutable` for a year, so its URL carries a
   # hash of its content: a deploy that changes a file changes its URL,

@@ -70,7 +70,7 @@ There is no Node.js, asset pipeline or static-file directory: every asset is com
 
 ## Dependency on ex_money_input
 
-The app depends on `{:ex_money_input, github: "ex-money/money_input"}`, because `:formatter_options` arrives in ex_money_input 0.4.0, which is not yet on hex. It moves to `{:ex_money_input, "~> 0.4"}` once 0.4.0 is published. The Docker build and CI resolve the `github:` dependency; a `path:` dependency on a sibling checkout would break both.
+The app depends on `{:ex_money_input, "~> 0.4.0"}`, the first release with `:formatter_options`. The hex package ships only the component's CSS and JavaScript, so the money logo the pages show lives in this app's `priv/static/money.png`.
 
 The [ex_money_input integration guide](https://hexdocs.pm/ex_money_input/integration.html) describes the components the visualizer renders.
 
