@@ -6,6 +6,8 @@ defmodule MoneyInputPlaygroundTest do
 
   @opts MoneyInputPlayground.Router.init([])
 
+  doctest MoneyInputPlayground.Deprecation
+
   describe "host-level routes" do
     test "GET /favicon.ico returns the money logo PNG" do
       conn = conn(:get, "/favicon.ico") |> MoneyInputPlayground.Router.call(@opts)
@@ -30,61 +32,59 @@ defmodule MoneyInputPlaygroundTest do
     end
   end
 
-  describe "visualizer routes (forwarded)" do
-    test "GET / redirects to /input" do
-      conn = conn(:get, "/") |> MoneyInputPlayground.Router.call(@opts)
+  describe "deprecation page" do
+    @moved [
+      {"/", "/inputs/money"},
+      {"/input", "/input"},
+      {"/parse", "/parse"},
+      {"/format", "/format"},
+      {"/locale", "/locale"}
+    ]
 
-      assert conn.status == 302
-      assert get_resp_header(conn, "location") == ["/input"]
+    for {path, target} <- @moved do
+      test "GET #{path} says the playground is deprecated and moves to #{target}" do
+        conn = conn(:get, unquote(path)) |> MoneyInputPlayground.Router.call(@opts)
+        url = "https://playground.elixir-localize.com" <> unquote(target)
+
+        assert conn.status == 200
+        assert get_resp_header(conn, "content-type") == ["text/html; charset=utf-8"]
+        assert conn.resp_body =~ "This playground is deprecated"
+        assert conn.resp_body =~ "will be deleted on December 31, 2026"
+        assert conn.resp_body =~ ~s(<meta http-equiv="refresh" content="10; url=#{url}">)
+        assert conn.resp_body =~ ~s(<a href="#{url}">)
+      end
     end
 
-    test "GET /input returns the components page" do
-      conn = conn(:get, "/input") |> MoneyInputPlayground.Router.call(@opts)
+    test "keeps the query string of a page path" do
+      conn =
+        conn(:get, "/parse?mode=money&amount=1%2C5")
+        |> MoneyInputPlayground.Router.call(@opts)
 
-      assert conn.status == 200
-      assert conn.resp_body =~ "Money Input Components"
+      assert conn.resp_body =~
+               "url=https://playground.elixir-localize.com/parse?mode=money&amp;amount=1%2C5\""
     end
 
-    test "GET /parse returns the cross-locale parse table" do
-      conn = conn(:get, "/parse") |> MoneyInputPlayground.Router.call(@opts)
+    test "moves an unknown path to the Money input page without its query" do
+      conn = conn(:get, "/assets/style.css?v=1") |> MoneyInputPlayground.Router.call(@opts)
 
-      assert conn.status == 200
-      assert conn.resp_body =~ "Cross-locale parsing"
+      assert conn.resp_body =~ "url=https://playground.elixir-localize.com/inputs/money\""
     end
 
-    test "GET /format returns the cross-locale format table" do
-      conn = conn(:get, "/format") |> MoneyInputPlayground.Router.call(@opts)
+    test "escapes a hostile query string" do
+      conn =
+        conn(:get, "/input?a=%22%3E%3Cscript%3E")
+        |> Map.put(:query_string, ~s(a="><script>))
+        |> MoneyInputPlayground.Router.call(@opts)
 
-      assert conn.status == 200
-      assert conn.resp_body =~ "Cross-locale formatting"
+      refute conn.resp_body =~ "<script>"
+      assert conn.resp_body =~ "a=&quot;&gt;&lt;script&gt;"
     end
 
-    test "GET /locale returns the locale-data table" do
-      conn = conn(:get, "/locale") |> MoneyInputPlayground.Router.call(@opts)
+    test "answers other methods too" do
+      conn = conn(:post, "/parse") |> MoneyInputPlayground.Router.call(@opts)
 
       assert conn.status == 200
-      assert conn.resp_body =~ "Locale display data"
-    end
-
-    test "GET /assets/style.css serves CSS" do
-      conn = conn(:get, "/assets/style.css") |> MoneyInputPlayground.Router.call(@opts)
-
-      assert conn.status == 200
-      assert conn.resp_body =~ ".mi-header"
-    end
-
-    test "GET /assets/money_input.css serves the component CSS" do
-      conn = conn(:get, "/assets/money_input.css") |> MoneyInputPlayground.Router.call(@opts)
-
-      assert conn.status == 200
-      assert conn.resp_body =~ ".money-input-wrapper"
-    end
-
-    test "GET /assets/money_input.js serves the hooks JS" do
-      conn = conn(:get, "/assets/money_input.js") |> MoneyInputPlayground.Router.call(@opts)
-
-      assert conn.status == 200
-      assert conn.resp_body =~ "CurrencyPicker"
+      assert conn.resp_body =~ "This playground is deprecated"
     end
   end
 end

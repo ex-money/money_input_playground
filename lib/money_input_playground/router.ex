@@ -1,15 +1,11 @@
 defmodule MoneyInputPlayground.Router do
   @moduledoc """
-  Top-level router for the deployed visualizer.
+  Top-level router for the deployed app.
 
-  Handles a couple of host-level concerns the upstream
-  `MoneyInputPlayground.Visualizer` library doesn't (favicon, robots.txt)
-  and forwards everything else to the visualizer router.
-
-  The visualizer's gate (`config :money_input_playground, visualizer: true`)
-  is bypassed by setting the flag at runtime — see
-  `config/runtime.exs`. The host is opting into exposing the
-  dev tool publicly, which is the documented contract.
+  The playground is deprecated: its pages are part of the Localize playground.
+  The favicon, `robots.txt` and the health check stay, and every other
+  path serves `MoneyInputPlayground.Deprecation.page/1`, which moves the
+  browser to the matching Localize playground page after ten seconds.
 
   """
 
@@ -60,6 +56,8 @@ defmodule MoneyInputPlayground.Router do
     |> send_resp(200, "ok")
   end
 
-  # Everything else falls through to the visualizer.
-  forward("/", to: MoneyInputPlayground.Visualizer)
+  # Everything else serves the deprecation page.
+  match _ do
+    MoneyInputPlayground.Deprecation.page(conn)
+  end
 end
