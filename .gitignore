@@ -4,3 +4,5 @@ deps/
 *.ez
 erl_crash.dump
 .elixir_ls/
+
+CLAUDE.local.md

@@ -74,8 +74,8 @@ defmodule MoneyInputPlayground.MixProject do
 
   defp deps do
     [
-      {:ex_money_input, "~> 0.2"},
-      {:localize_web, "~> 0.7"},
+      {:ex_money_input, github: "ex-money/money_input"},
+      {:localize_web, "~> 1.7"},
       # The visualizer's /input page renders the real HEEx
       # components — that path needs phoenix_html + LiveView at
       # runtime even though we never run a LiveSocket.

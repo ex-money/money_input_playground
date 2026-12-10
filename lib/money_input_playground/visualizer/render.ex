@@ -7,6 +7,8 @@ if Code.ensure_loaded?(Gettext.Backend) do
 
     use Localize.Message.Sigils, backend: MoneyInputPlayground.Gettext
 
+    alias MoneyInputPlayground.Visualizer.Assets
+
     @doc "HTML-escapes a binary or iodata."
     @spec escape(iodata() | term()) :: iodata()
     def escape(iodata) when is_list(iodata), do: Enum.map(iodata, &escape/1)
@@ -46,13 +48,16 @@ if Code.ensure_loaded?(Gettext.Backend) do
         # embedded components inherit the light/dark theme.
         "<link rel=\"stylesheet\" href=\"",
         escape(base),
-        "/assets/money_input.css\">",
+        Assets.path("money_input.css"),
+        "\">",
         "<link rel=\"stylesheet\" href=\"",
         escape(base),
-        "/assets/style.css\">",
+        Assets.path("style.css"),
+        "\">",
         "<link rel=\"icon\" type=\"image/png\" href=\"",
         escape(base),
-        "/assets/logo.png\">",
+        Assets.path("logo.png"),
+        "\">",
         # iOS Safari uses these for home-screen shortcuts. We don't
         # rely on the unprompted /apple-touch-icon.png fetch alone
         # because that only works when the visualizer is mounted at
@@ -60,7 +65,8 @@ if Code.ensure_loaded?(Gettext.Backend) do
         # is what tells iOS where to look.
         "<link rel=\"apple-touch-icon\" href=\"",
         escape(base),
-        "/assets/logo.png\">",
+        Assets.path("logo.png"),
+        "\">",
         # Apply the saved theme synchronously before paint to avoid
         # a flash of the wrong palette. The script reads from
         # localStorage (set by the toggle below) and sets a
@@ -96,7 +102,8 @@ if Code.ensure_loaded?(Gettext.Backend) do
         "/\">",
         "<img class=\"mi-logo\" src=\"",
         escape(base),
-        "/assets/logo.png\" alt=\"\" width=\"40\" height=\"40\">",
+        Assets.path("logo.png"),
+        "\" alt=\"\" width=\"40\" height=\"40\">",
         "<div class=\"mi-brand-text\">",
         "<h1>MoneyInputPlayground.Visualizer</h1>",
         "<p>",

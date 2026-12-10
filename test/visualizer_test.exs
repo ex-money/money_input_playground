@@ -2,6 +2,7 @@ defmodule MoneyInputPlayground.VisualizerTest do
   use ExUnit.Case, async: false
 
   alias MoneyInputPlayground.Visualizer
+  alias MoneyInputPlayground.Visualizer.Assets
   alias MoneyInputPlayground.Visualizer.Standalone
 
   describe "Standalone.enabled?/1" do
@@ -91,6 +92,44 @@ defmodule MoneyInputPlayground.VisualizerTest do
       assert body =~ "Cast to Money"
     end
 
+    test "/input passes formatter options to the component", %{conn: conn} do
+      response =
+        conn.("/input", %{
+          "locale" => "fr",
+          "default_currency" => "EUR",
+          "submitted" => "1",
+          "fo_decimal_character_alternative" => "none",
+          "fo_allow_decimal_padding" => "true",
+          "fo_up_down_step" => "0.5",
+          "fo_show_warnings" => "false"
+        })
+
+      assert response.status == 200
+      body = response.resp_body
+      assert body =~ "data-formatter-options="
+      assert body =~ "&quot;upDownStep&quot;:&quot;0.5&quot;"
+      assert body =~ "&quot;decimalCharacterAlternative&quot;:null"
+
+      assert body =~
+               "formatter_options={[decimal_character_alternative: nil, allow_decimal_padding: true, up_down_step: 0.5, show_warnings: false]}"
+    end
+
+    test "/input shows a refused formatter option without passing it on", %{conn: conn} do
+      response =
+        conn.("/input", %{
+          "submitted" => "1",
+          "fo_decimal_character_alternative" => "e",
+          "fo_allow_decimal_padding" => "lots",
+          "fo_wheel_step" => "-2",
+          "fo_leading_zero" => "unknown"
+        })
+
+      assert response.status == 200
+      body = response.resp_body
+      assert body =~ "for formatter option :decimal_character_alternative"
+      refute body =~ "data-formatter-options="
+    end
+
     test "/parse renders the cross-locale table", %{conn: conn} do
       response = conn.("/parse", %{"input" => "1.234,56", "mode" => "number"})
       assert response.status == 200
@@ -130,6 +169,21 @@ defmodule MoneyInputPlayground.VisualizerTest do
       assert response.status == 200
       assert ["image/png" <> _] = Plug.Conn.get_resp_header(response, "content-type")
       assert <<0x89, "PNG", _::binary>> = response.resp_body
+    end
+
+    test "/input links every asset at a URL carrying a hash of its content", %{conn: conn} do
+      body = conn.("/input", %{"locale" => "en"}).resp_body
+
+      for name <- ["style.css", "money_input.css", "money_input.js", "logo.png"] do
+        path = Assets.path(name)
+        assert path =~ ~r"^/assets/#{Regex.escape(name)}\?v=[A-Za-z0-9_-]{12}$"
+        assert body =~ path
+
+        [path_only, query] = String.split(path, "?")
+        response = conn.(path_only, URI.decode_query(query))
+        assert response.status == 200
+        assert response.resp_body != ""
+      end
     end
 
     test "unknown route 404s", %{conn: conn} do

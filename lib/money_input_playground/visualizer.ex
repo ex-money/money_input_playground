@@ -176,7 +176,9 @@ if Code.ensure_loaded?(Plug.Router) do
           param_currency(params, "default_currency", default_currency_for(locale)),
         money_input: blank_default(Map.get(params, "money_input"), nil),
         picker: picker_default(params),
-        preferred_currencies: preferred_currencies(params)
+        preferred_currencies: preferred_currencies(params),
+        formatter_options:
+          MoneyInputPlayground.Visualizer.FormatterOptionsForm.from_params(params)
       }
     end
 

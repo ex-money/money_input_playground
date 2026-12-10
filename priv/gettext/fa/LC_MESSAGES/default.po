@@ -30,17 +30,17 @@ msgstr "مبلغ (شکل استاندارد)"
 msgid "Canonical"
 msgstr "استاندارد"
 
-#: lib/money_input_playground/visualizer/input_view.ex:178
+#: lib/money_input_playground/visualizer/input_view.ex:191
 #, elixir-autogen, icu-format
 msgid "Comma-separated ISO codes — pinned to the top of the picker. Tab out or press Enter to apply."
 msgstr "کدهای ISO جدا شده با کاما — در بالای انتخابگر سنجاق می‌شوند. برای اعمال، Tab یا Enter را فشار دهید."
 
-#: lib/money_input_playground/visualizer/input_view.ex:228
+#: lib/money_input_playground/visualizer/input_view.ex:242
 #, elixir-autogen, icu-format
 msgid "Component code"
 msgstr "کد کامپوننت"
 
-#: lib/money_input_playground/visualizer/input_view.ex:237
+#: lib/money_input_playground/visualizer/input_view.ex:251
 #, elixir-autogen, icu-format
 msgid "Copy HEEx call to clipboard"
 msgstr "کپی فراخوانی HEEx در کلیپ‌بورد"
@@ -67,7 +67,7 @@ msgstr "ارز"
 msgid "Currency (money mode)"
 msgstr "ارز (حالت money)"
 
-#: lib/money_input_playground/visualizer/input_view.ex:151
+#: lib/money_input_playground/visualizer/input_view.ex:164
 #, elixir-autogen, icu-format
 msgid "Currency picker"
 msgstr "انتخابگر ارز"
@@ -77,7 +77,7 @@ msgstr "انتخابگر ارز"
 msgid "Decimal"
 msgstr "اعشار"
 
-#: lib/money_input_playground/visualizer/input_view.ex:46
+#: lib/money_input_playground/visualizer/input_view.ex:47
 #, elixir-autogen, icu-format
 msgid "Default currency"
 msgstr "ارز پیش‌فرض"
@@ -87,7 +87,7 @@ msgstr "ارز پیش‌فرض"
 msgid "Digits"
 msgstr "ارقام"
 
-#: lib/money_input_playground/visualizer/input_view.ex:157
+#: lib/money_input_playground/visualizer/input_view.ex:170
 #, elixir-autogen, icu-format
 msgid "Embed <code>&lt;.currency_picker&gt;</code> in <code>money_input</code>"
 msgstr "تعبیه <code>&lt;.currency_picker&gt;</code> در <code>money_input</code>"
@@ -97,7 +97,7 @@ msgstr "تعبیه <code>&lt;.currency_picker&gt;</code> در <code>money_input<
 msgid "For every demo locale, the snapshot that <code>Money.Input.Currency.currency_for_locale/2</code> returns. This is what the server-side render writes into <code>data-</code> attributes for the JS hook to read."
 msgstr "برای هر زبان نمایشی، عکسی که <code>Money.Input.Currency.currency_for_locale/2</code> برمی‌گرداند. این همان چیزی است که رندر سمت سرور در ویژگی‌های <code>data-</code> می‌نویسد تا قلاب JS بخواند."
 
-#: lib/money_input_playground/visualizer/render.ex:79
+#: lib/money_input_playground/visualizer/render.ex:93
 #, elixir-autogen, icu-format
 msgid "Format"
 msgstr "قالب"
@@ -112,7 +112,7 @@ msgstr "قالب‌بندی میان زبان‌ها"
 msgid "Group"
 msgstr "گروه"
 
-#: lib/money_input_playground/visualizer/render.ex:265
+#: lib/money_input_playground/visualizer/render.ex:280
 #, elixir-autogen, icu-format
 msgid "Headless API: <code>Money.Input.Cast</code>, <code>Money.Input.Validator</code>, <code>Money.Input.Currency</code>."
 msgstr "API بدون سر: <code>Money.Input.Cast</code>، <code>Money.Input.Validator</code>، <code>Money.Input.Currency</code>."
@@ -123,7 +123,7 @@ msgid "ISO digits"
 msgstr "ارقام ISO"
 
 #: lib/money_input_playground/visualizer/parse_view.ex:50
-#: lib/money_input_playground/visualizer/render.ex:77
+#: lib/money_input_playground/visualizer/render.ex:91
 #, elixir-autogen, icu-format
 msgid "Input"
 msgstr "ورودی"
@@ -133,16 +133,16 @@ msgstr "ورودی"
 msgid "Inspect locales"
 msgstr "بازرسی زبان‌ها"
 
-#: lib/money_input_playground/visualizer/input_view.ex:32
+#: lib/money_input_playground/visualizer/input_view.ex:33
 #, elixir-autogen, icu-format
 msgid "Live HEEx renders of <code>Money.Input.Components.money_input/1</code> and <code>Money.Input.Components.currency_picker/1</code>. For a plain number input (no currency), see the sibling <code>localize_inputs</code> package."
 msgstr "رندر زنده HEEx از <code>Money.Input.Components.money_input/1</code> و <code>Money.Input.Components.currency_picker/1</code>. برای ورود عددی ساده (بدون ارز)، به بسته خواهر <code>localize_inputs</code> مراجعه کنید."
 
 #: lib/money_input_playground/visualizer/format_view.ex:108
-#: lib/money_input_playground/visualizer/input_view.ex:39
+#: lib/money_input_playground/visualizer/input_view.ex:40
 #: lib/money_input_playground/visualizer/locale_view.ex:61
 #: lib/money_input_playground/visualizer/parse_view.ex:106
-#: lib/money_input_playground/visualizer/render.ex:80
+#: lib/money_input_playground/visualizer/render.ex:94
 #, elixir-autogen, icu-format
 msgid "Locale"
 msgstr "زبان"
@@ -169,22 +169,22 @@ msgstr "حالت"
 msgid "Money"
 msgstr "Money"
 
-#: lib/money_input_playground/visualizer/input_view.ex:29
+#: lib/money_input_playground/visualizer/input_view.ex:30
 #, elixir-autogen, icu-format
 msgid "Money Input Components"
 msgstr "کامپوننت‌های Money Input"
 
-#: lib/money_input_playground/visualizer/input_view.ex:123
+#: lib/money_input_playground/visualizer/input_view.ex:136
 #, elixir-autogen, icu-format
 msgid "Money input"
 msgstr "ورودی پول"
 
-#: lib/money_input_playground/visualizer/render.ex:78
+#: lib/money_input_playground/visualizer/render.ex:92
 #, elixir-autogen, icu-format
 msgid "Parse"
 msgstr "تجزیه"
 
-#: lib/money_input_playground/visualizer/input_view.ex:63
+#: lib/money_input_playground/visualizer/input_view.ex:66
 #, elixir-autogen, icu-format
 msgid "Parse & format"
 msgstr "تجزیه و قالب‌بندی"
@@ -210,12 +210,12 @@ msgstr "عدد ساده"
 msgid "Position"
 msgstr "موقعیت"
 
-#: lib/money_input_playground/visualizer/input_view.ex:171
+#: lib/money_input_playground/visualizer/input_view.ex:184
 #, elixir-autogen, icu-format
 msgid "Preferred currencies"
 msgstr "ارزهای دلخواه"
 
-#: lib/money_input_playground/visualizer/input_view.ex:306
+#: lib/money_input_playground/visualizer/input_view.ex:347
 #, elixir-autogen, icu-format
 msgid "Resolved locale data"
 msgstr "داده‌های زبان حل‌شده"
@@ -245,12 +245,12 @@ msgstr "همان مقدار تجزیه‌شده در هر زبان. توجه ک�
 msgid "Symbol"
 msgstr "نماد"
 
-#: lib/money_input_playground/visualizer/input_view.ex:231
+#: lib/money_input_playground/visualizer/input_view.ex:245
 #, elixir-autogen, icu-format
 msgid "The HEEx call site that renders the money_input above. Tweak the form controls and the code refreshes — copy straight into a LiveView template."
 msgstr "محل فراخوانی HEEx که money_input بالا را رندر می‌کند. کنترل‌های فرم را تغییر دهید تا کد به‌روز شود — مستقیماً در قالب LiveView بچسبانید."
 
-#: lib/money_input_playground/visualizer/input_view.ex:66
+#: lib/money_input_playground/visualizer/input_view.ex:69
 #, elixir-autogen, icu-format
 msgid "Try"
 msgstr "امتحان کنید"
@@ -260,37 +260,62 @@ msgstr "امتحان کنید"
 msgid "Try <code>1,234.56</code>, <code>1.234,56</code>, <code>1 234,56</code>, <code>(1234.56)</code>, <code>$1,234.56</code>"
 msgstr "<code>1,234.56</code>، <code>1.234,56</code>، <code>1 234,56</code>، <code>(1234.56)</code>، <code>$1,234.56</code> را امتحان کنید"
 
-#: lib/money_input_playground/visualizer/input_view.ex:49
+#: lib/money_input_playground/visualizer/input_view.ex:50
 #, elixir-autogen, icu-format
 msgid "Used when the form value doesn't carry a currency. Maps to the component's `:default_currency` attr."
 msgstr "زمانی استفاده می‌شود که مقدار فرم ارز ندارد. به ویژگی `:default_currency` کامپوننت نگاشت می‌شود."
 
-#: lib/money_input_playground/visualizer/input_view.ex:309
+#: lib/money_input_playground/visualizer/input_view.ex:350
 #, elixir-autogen, icu-format
 msgid "What <code>Money.Input.Currency.currency_for_locale/2</code> returns for the current locale + currency combination — the data the JS hook reads from <code>data-</code> attributes."
 msgstr "آنچه <code>Money.Input.Currency.currency_for_locale/2</code> برای ترکیب فعلی زبان و ارز برمی‌گرداند — داده‌هایی که قلاب JS از ویژگی‌های <code>data-</code> می‌خواند."
 
-#: lib/money_input_playground/visualizer/render.ex:96
+#: lib/money_input_playground/visualizer/render.ex:111
 #, elixir-autogen, icu-format
 msgid "locale-aware number & money input — try how it behaves across locales and currencies"
 msgstr "ورودی عدد و مبلغ آگاه به زبان — رفتار آن را میان زبان‌ها و ارزها امتحان کنید"
 
-#: lib/money_input_playground/visualizer/input_view.ex:73
+#: lib/money_input_playground/visualizer/input_view.ex:76
 #, elixir-autogen, icu-format
 msgid "money_input result"
 msgstr "نتیجه money_input"
 
-#: lib/money_input_playground/visualizer/input_view.ex:140
+#: lib/money_input_playground/visualizer/input_view.ex:153
 #, elixir-autogen, icu-format
 msgid "phx-hook=\"MoneyInput\" + embedded <code>&lt;.currency_picker&gt;</code>"
 msgstr "phx-hook=\"MoneyInput\" + <code>&lt;.currency_picker&gt;</code> تعبیه‌شده"
 
-#: lib/money_input_playground/visualizer/input_view.ex:142
+#: lib/money_input_playground/visualizer/input_view.ex:155
 #, elixir-autogen, icu-format
 msgid "phx-hook=\"MoneyInput\" — fixed currency via attr"
 msgstr "phx-hook=\"MoneyInput\" — ارز ثابت با ویژگی"
 
-#: lib/money_input_playground/visualizer/input_view.ex:136
+#: lib/money_input_playground/visualizer/input_view.ex:149
 #, elixir-autogen, icu-format
 msgid "with picker"
 msgstr "با انتخابگر"
+
+#: lib/money_input_playground/visualizer/formatter_options_form.ex:223
+#, elixir-autogen, icu-format
+msgid "A positive number, or progressive."
+msgstr "یک عدد مثبت، یا progressive."
+
+#: lib/money_input_playground/visualizer/formatter_options_form.ex:60
+#, elixir-autogen, icu-format
+msgid "Each control sets one entry of the component's <code>:formatter_options</code> attribute. Leave a control blank for the hook's default."
+msgstr "هر کنترل یک مورد از ویژگی <code>:formatter_options</code> مؤلفه را تنظیم می‌کند. برای مقدار پیش‌فرض هوک، کنترل را خالی بگذارید."
+
+#: lib/money_input_playground/visualizer/formatter_options_form.ex:57
+#, elixir-autogen, icu-format
+msgid "Formatter options"
+msgstr "گزینه‌های قالب‌بند"
+
+#: lib/money_input_playground/visualizer/formatter_options_form.ex:219
+#, elixir-autogen, icu-format
+msgid "One punctuation mark or symbol; none turns it off."
+msgstr "یک نشانه نگارشی یا نماد؛ none آن را خاموش می‌کند."
+
+#: lib/money_input_playground/visualizer/formatter_options_form.ex:193
+#, elixir-autogen, icu-format
+msgid "— default —"
+msgstr "— پیش‌فرض —"

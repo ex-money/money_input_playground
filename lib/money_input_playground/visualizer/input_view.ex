@@ -9,9 +9,9 @@ if Code.ensure_loaded?(Gettext.Backend) do
 
     use Localize.Message.Sigils, backend: MoneyInputPlayground.Gettext
 
-    alias Money.Input.{Cast, Currency, Validator}
+    alias Money.Input.{Cast, Currency, FormatterOptions, Validator}
     alias Money.Input.Components
-    alias MoneyInputPlayground.Visualizer.Render
+    alias MoneyInputPlayground.Visualizer.{Assets, FormatterOptionsForm, Render}
 
     def render(params, base) do
       locale = params.locale
@@ -19,6 +19,7 @@ if Code.ensure_loaded?(Gettext.Backend) do
       money_input = params.money_input
       picker = params.picker
       preferred = params.preferred_currencies
+      formatter_options = params.formatter_options
 
       money_result = parse_money_result(money_input, locale, default_currency)
       {:ok, locale_data} = Currency.currency_for_locale(locale, currency: default_currency)
@@ -50,13 +51,15 @@ if Code.ensure_loaded?(Gettext.Backend) do
         ),
         picker_toggle(picker),
         preferred_currencies_field(preferred),
+        FormatterOptionsForm.fields(formatter_options),
         live_money_input_field(
           locale,
           default_currency,
           locale_data,
           money_input,
           picker,
-          preferred
+          preferred,
+          formatter_options
         ),
         "<div class=\"mi-actions\">",
         "<button class=\"mi-btn\" type=\"submit\">",
@@ -71,7 +74,8 @@ if Code.ensure_loaded?(Gettext.Backend) do
         "</form>",
         "</section>",
         result_card(~t"money_input result", money_result),
-        code_card(locale, default_currency, picker, preferred),
+        formatter_options_card(formatter_options),
+        code_card(locale, default_currency, picker, preferred, formatter_options),
         locale_card(locale_data),
         bootstrap_script(base)
       ]
@@ -84,7 +88,15 @@ if Code.ensure_loaded?(Gettext.Backend) do
       )
     end
 
-    defp live_money_input_field(locale, default_currency, _locale_data, value, picker, preferred) do
+    defp live_money_input_field(
+           locale,
+           default_currency,
+           _locale_data,
+           value,
+           picker,
+           preferred,
+           formatter_options
+         ) do
       form =
         make_form("money_input", value, %{
           "currency" => default_currency && to_string(default_currency)
@@ -111,6 +123,7 @@ if Code.ensure_loaded?(Gettext.Backend) do
         currency_picker: picker,
         allowed_currencies: nil,
         preferred_currencies: preferred,
+        formatter_options: formatter_options,
         rest: %{}
       }
 
@@ -219,8 +232,9 @@ if Code.ensure_loaded?(Gettext.Backend) do
       ]
     end
 
-    defp code_card(locale, default_currency, picker, preferred) do
-      money_code = build_money_call(locale, default_currency, picker, preferred)
+    defp code_card(locale, default_currency, picker, preferred, formatter_options) do
+      money_code =
+        build_money_call(locale, default_currency, picker, preferred, formatter_options)
 
       [
         "<section class=\"mi-card\">",
@@ -238,6 +252,32 @@ if Code.ensure_loaded?(Gettext.Backend) do
         "</div>",
         "</section>"
       ]
+    end
+
+    # What the library makes of the options: `validate/1` names the
+    # first one it refuses, and `encode/1` is the
+    # `data-formatter-options` JSON the hook reads, without the
+    # entries it left out.
+    defp formatter_options_card([]) do
+      ""
+    end
+
+    defp formatter_options_card(formatter_options) do
+      validation = FormatterOptions.validate(formatter_options)
+
+      result_card("formatter_options", [
+        {"Given", inspect(formatter_options), nil},
+        {"FormatterOptions.validate/1", validation_text(validation), validation_css(validation)},
+        {"data-formatter-options", FormatterOptions.encode(formatter_options) || "", nil}
+      ])
+    end
+
+    defp validation_text({:error, exception}) do
+      "{:error, " <> Exception.message(exception) <> "}"
+    end
+
+    defp validation_text(result) do
+      inspect(result)
     end
 
     # Clipboard-icon button anchored to a `.mi-card`. The card itself
@@ -266,7 +306,7 @@ if Code.ensure_loaded?(Gettext.Backend) do
       ]
     end
 
-    defp build_money_call(locale, default_currency, picker, preferred) do
+    defp build_money_call(locale, default_currency, picker, preferred, formatter_options) do
       attrs =
         [
           ~s(  form={@form}),
@@ -275,7 +315,8 @@ if Code.ensure_loaded?(Gettext.Backend) do
           default_currency && format_attr("default_currency", ":#{default_currency}", curly: true),
           picker && format_attr("currency_picker", "true", curly: true),
           picker && preferred != [] &&
-            format_attr("preferred_currencies", format_atom_list(preferred), curly: true)
+            format_attr("preferred_currencies", format_atom_list(preferred), curly: true),
+          FormatterOptionsForm.heex_attr(formatter_options)
         ]
         |> Enum.reject(&is_nil/1)
         |> Enum.reject(&(&1 == false))
@@ -360,6 +401,7 @@ if Code.ensure_loaded?(Gettext.Backend) do
     defp describe_money_submission(value), do: inspect(value)
 
     defp validation_css(:ok), do: nil
+    defp validation_css({:ok, _options}), do: nil
     defp validation_css(_), do: "mi-bad"
 
     defp sample_hint(%{decimal: dec, group: grp}) do
@@ -375,11 +417,12 @@ if Code.ensure_loaded?(Gettext.Backend) do
         # The component CSS link lives in `Render.page` (in
         # `<head>`, before the visualizer's stylesheet) so the
         # cascade lets the theme win. We only need scripts here.
-        "<script src=\"https://cdn.jsdelivr.net/npm/autonumeric@4.10.0/dist/autoNumeric.min.js\"></script>",
+        "<script src=\"https://cdn.jsdelivr.net/npm/autonumeric@4.10.5/dist/autoNumeric.min.js\"></script>",
         "<script type=\"module\">",
         "import Hooks from \"",
         Render.escape(base),
-        "/assets/money_input.js\";\n",
+        Assets.path("money_input.js"),
+        "\";\n",
         "Hooks.configure({ AutoNumeric: window.AutoNumeric });\n",
         "function mount(selector, hook) {\n",
         "  document.querySelectorAll(selector).forEach(el => {\n",

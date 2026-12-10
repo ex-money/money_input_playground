@@ -260,6 +260,31 @@ defmodule MoneyInputPlayground.Visualizer.Assets do
     margin-bottom: 1rem;
   }
   form.mi-form .mi-field-wide { grid-column: 1 / -1; }
+  .mi-fieldset {
+    border: 1px solid var(--mi-border);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem 1rem;
+    margin: 0;
+  }
+  .mi-fieldset legend {
+    padding-inline: 0.35rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--mi-text-dim);
+  }
+  .mi-fieldset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 0.75rem 1rem;
+    margin-top: 0.5rem;
+  }
+  .mi-fieldset-grid .mi-field label {
+    text-transform: none;
+    letter-spacing: normal;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
   form.mi-form .mi-actions {
     grid-column: 1 / -1;
     display: flex;
@@ -540,10 +565,6 @@ defmodule MoneyInputPlayground.Visualizer.Assets do
   }
   """
 
-  @doc "Returns the visualizer's CSS as a binary."
-  @spec css() :: String.t()
-  def css, do: @css
-
   @external_resource Path.join(:code.priv_dir(:ex_money_input), "static/money_input.css")
   @external_resource Path.join(:code.priv_dir(:ex_money_input), "static/money_input.js")
   @external_resource Path.join(:code.priv_dir(:ex_money_input), "static/money.png")
@@ -553,6 +574,36 @@ defmodule MoneyInputPlayground.Visualizer.Assets do
                    )
   @money_input_js File.read!(Path.join(:code.priv_dir(:ex_money_input), "static/money_input.js"))
   @money_logo_png File.read!(Path.join(:code.priv_dir(:ex_money_input), "static/money.png"))
+
+  # Every asset is served `immutable` for a year, so its URL carries a
+  # hash of its content: a deploy that changes a file changes its URL,
+  # and returning visitors fetch the new one instead of a cached copy.
+  @asset_versions (for {name, content} <- [
+                         {"style.css", @css},
+                         {"money_input.css", @money_input_css},
+                         {"money_input.js", @money_input_js},
+                         {"logo.png", @money_logo_png}
+                       ],
+                       into: %{} do
+                     digest = Base.url_encode64(:crypto.hash(:sha256, content), padding: false)
+                     {name, binary_part(digest, 0, 12)}
+                   end)
+
+  @doc "Returns the visualizer's CSS as a binary."
+  @spec css() :: String.t()
+  def css, do: @css
+
+  @doc """
+  Returns the path of the named asset under the mount point, with a
+  hash of its content as the `v` query parameter.
+
+  The routes match on the path alone, so the parameter only changes
+  the URL a browser caches the asset under.
+  """
+  @spec path(String.t()) :: String.t()
+  def path(name) do
+    "/assets/" <> name <> "?v=" <> Map.fetch!(@asset_versions, name)
+  end
 
   @doc "Returns the component CSS shipped in priv/static."
   @spec money_input_css() :: String.t()
