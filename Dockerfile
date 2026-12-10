@@ -1,14 +1,18 @@
-# Multi-stage build for deploying MoneyInputPlayground
-# (Money.Input.Visualizer) on Fly.io.
+# Multi-stage build for deploying MoneyInputPlayground on Fly.io.
 #
-# No Node.js, no asset pipeline — the visualizer's CSS and JS
-# are compiled into BEAM modules at build time inside the
-# `money_input` library.
+# No Node.js, no asset pipeline — the visualizer's CSS and the
+# component CSS and JS from `ex_money_input`'s priv/static are
+# compiled into `MoneyInputPlayground.Visualizer.Assets` at build
+# time.
+#
+# The toolchain is the CI lint row's: the latest Elixir 1.20 on the
+# latest OTP 29. `git` is installed in the build stage for the
+# `github:` dependency on ex_money_input.
 
 # ---- build stage ----
-ARG ELIXIR_VERSION=1.19.5
-ARG OTP_VERSION=28.2
-ARG DEBIAN_VERSION=bookworm-20260202-slim
+ARG ELIXIR_VERSION=1.20.5
+ARG OTP_VERSION=29.2
+ARG DEBIAN_VERSION=bookworm-20261123-slim
 
 ARG BUILDER_IMAGE="hexpm/elixir:${ELIXIR_VERSION}-erlang-${OTP_VERSION}-debian-${DEBIAN_VERSION}"
 ARG RUNNER_IMAGE="debian:${DEBIAN_VERSION}"
@@ -51,7 +55,7 @@ FROM ${RUNNER_IMAGE}
 
 RUN apt-get update -y \
     && apt-get install -y --no-install-recommends \
-       libstdc++6 openssl libncurses5 locales ca-certificates \
+       libstdc++6 openssl libncurses5 libsctp1 locales ca-certificates \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* \
     && sed -i '/en_US.UTF-8/s/^# //g' /etc/locale.gen \
